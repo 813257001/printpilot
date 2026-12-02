@@ -151,6 +151,16 @@ create table if not exists public.store_connections (
   created_at timestamptz not null default now()
 );
 
+create or replace function public.add_business_owner_membership()
+returns trigger language plpgsql security definer set search_path=public
+as $ begin
+  insert into public.business_members(business_id,user_id,role) values(new.id,new.owner_id,'owner');
+  return new;
+end; $;
+drop trigger if exists business_owner_membership on public.businesses;
+create trigger business_owner_membership after insert on public.businesses
+for each row execute function public.add_business_owner_membership();
+
 alter table public.businesses enable row level security;
 alter table public.business_members enable row level security;
 create policy businesses_select_members on public.businesses for select using (public.is_business_member(id) or owner_id=auth.uid());
