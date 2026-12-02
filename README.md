@@ -1,57 +1,62 @@
 # PrintPilot
 
-**The operating system behind your 3D printing business.**
+**Your print business. Under control.**
 
-PrintPilot is being built as a Windows desktop application for managing 3D-printing operations, with cloud-connected commerce integrations and local printer connectivity.
+PrintPilot is a Windows desktop application for managing a 3D-printing business. It is designed to become the operating system behind a print farm while merchants keep their existing websites, domains and checkout.
 
-## Product direction
+## Current implementation
 
-- One Windows desktop application for business owners.
-- Connect existing online stores; PrintPilot does not replace a business's website or checkout.
-- Shared order and production engine for all supported store integrations.
-- Local wireless printer connectivity through the desktop application.
-- Windows installer distributed through GitHub Releases.
+This revision is a **local-first functional application**, not a connected cloud service. It includes working local records and workflows for:
 
-## Current status: early preview scaffold
+- Product catalogue with STL / 3MF / OBJ / STEP model file attachments stored in IndexedDB.
+- Manual customer order creation, editing, search and status management.
+- Printer equipment registration (records only; no live network connection yet).
+- Production queue creation from orders, printer assignment and manual job-stage tracking.
+- Filament/material inventory with low-stock thresholds.
+- Fulfilment records, quality-check stages, carrier and tracking-number fields.
+- Customer roll-up from recorded orders and workspace analytics.
+- JSON workspace backup export and import.
 
-The repository currently contains:
-- Electron desktop shell with a React + TypeScript interface.
-- Initial dark-green PrintPilot dashboard.
-- Secure-by-default Electron renderer settings (context isolation enabled; Node integration disabled).
-- Windows NSIS installer configuration.
-- GitHub Actions workflow to build and attach a Windows installer when a `v*` tag is pushed.
+Records are saved automatically in local browser storage on the computer running the app. Model files are stored separately in IndexedDB.
 
-The app is not yet connected to a live database, store, payment provider, or printer. Dashboard figures are placeholders until real integrations are implemented and tested.
+## Not yet connected
+
+These require cloud infrastructure, credentials, hardware testing and provider approval/configuration. The app does not pretend these are live:
+
+- User accounts, cloud database, multi-user collaboration and remote sync.
+- Shopify, WooCommerce or custom-store automatic order webhooks.
+- Live Bambu Lab / other printer discovery, telemetry, slicing and job submission.
+- Shipping label purchasing and carrier tracking.
+- Payments, subscriptions, AI features or unattended fulfilment.
 
 ## Development
 
 Requirements: Node.js 22+ and npm.
 
-```bash
+~~~bash
 npm install
 npm run dev
-```
+~~~
 
 Build the Windows installer on Windows:
 
-```bash
+~~~bash
 npm run dist
-```
-
-To publish a release, push a version tag such as `v0.1.0`. GitHub Actions builds the installer and attaches the resulting `.exe` to the GitHub Release.
+~~~
 
 ## Architecture principles
 
 1. Existing storefronts remain the merchant's customer-facing website.
 2. Store integrations authenticate server-to-server; browser snippets never contain private API secrets.
-3. Orders are normalized into a common PrintPilot format before entering production.
+3. Orders are normalized before entering production.
 4. Printer credentials remain local and are never exposed to storefront customers.
-5. Printer completion does not equal order completion: quality verification is a separate step.
+5. Printer completion is not the same as order completion: quality verification is separate.
+6. No production job is sent to a physical printer until a supported device gateway is connected and tested.
 
-## Security
+## Security and data
 
-Never commit API keys, passwords, printer credentials, customer data, or production secrets. Use environment variables for local development and a secure secret store for deployed services.
+Never commit API keys, passwords, printer credentials, customer data or production secrets. Export a workspace backup before clearing local data. Local workspace data is not encrypted or synchronized in this preview; do not use it as the sole record system for a live business.
 
-## License
+## Release
 
-All rights reserved unless a license is added by the repository owner.
+The repository includes a GitHub Actions Windows release workflow. A Windows installer has not yet been built or published from this revision.
