@@ -19,6 +19,10 @@ This revision is a **local-first functional application**, not a connected cloud
 
 Records are saved automatically in local browser storage on the computer running the app. Model files are stored separately in IndexedDB.
 
+## Cloud database foundation
+
+An initial PostgreSQL schema with business tenancy and row-level security policies is included at `supabase/migrations/20261201000000_initial_schema.sql`. It is a foundation only; it has not been applied to a Supabase project and the desktop app is not connected to it.
+
 ## Not yet connected
 
 These require cloud infrastructure, credentials, hardware testing and provider approval/configuration. The app does not pretend these are live:
